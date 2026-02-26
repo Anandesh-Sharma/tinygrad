@@ -10,11 +10,9 @@ class TestWinogradClose(unittest.TestCase):
     conv = nn.Conv2d(16, 16, 3)
     conv(inp).realize() # warmup
     GlobalCounters.reset()
-    print("non winograd")
     with Context(WINO=0):
       cmp = conv(inp).realize() # warmup
     GlobalCounters.reset()
-    print("winograd")
     with Context(WINO=1):
       test = conv(inp).realize()
     np.testing.assert_allclose(cmp.numpy(), test.numpy(), atol=1e-5)

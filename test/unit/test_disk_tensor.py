@@ -26,7 +26,6 @@ def compare_weights_both(url):
     if torch_weights[k].dtype == torch.bfloat16: torch_weights[k] = torch_weights[k].float() # numpy doesn't support bfloat16
     if torch_weights[k].requires_grad: torch_weights[k] = torch_weights[k].detach()
     np.testing.assert_equal(tg_weights[k].numpy(), torch_weights[k].numpy(), err_msg=f"mismatch at {k}, {tg_weights[k].shape}")
-  print(f"compared {len(tg_weights)} weights")
 
 class TestTorchLoad(TempDirTestCase):
   # pytorch pkl format
@@ -289,7 +288,6 @@ class TestDiskTensor(TempDirTestCase):
   def test_write_ones(self):
     out = Tensor.ones(10, 10, device="CPU").contiguous()
     outdisk = out.to(f"disk:{self.tmp('dt_write_ones')}")
-    print(outdisk)
     outdisk.realize()
     del out, outdisk
 

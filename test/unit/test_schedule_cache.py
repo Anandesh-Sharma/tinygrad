@@ -55,14 +55,12 @@ class TestScheduleCache(unittest.TestCase):
 
     # warm up
     for _ in range(2):
-      num = (a.sum().contiguous()+b.sum().contiguous()).item()
-      print(num)
+      (a.sum().contiguous()+b.sum().contiguous()).item()
 
     # confirm schedule cache doesn't grow
     start_len_schedule_cache = len(schedule_cache)
     for _ in range(3):
-      num = (a.sum().contiguous()+b.sum().contiguous()).item()
-      print(num)
+      (a.sum().contiguous()+b.sum().contiguous()).item()
     self.assertEqual(len(schedule_cache), start_len_schedule_cache)
 
 if __name__ == "__main__":

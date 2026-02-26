@@ -22,8 +22,7 @@ class TestConv(unittest.TestCase):
     x = Tensor(np.arange(8*2*8).reshape(1,8,2,8).astype(np.float32))
     #w = Tensor(np.arange(8*8*1*1).reshape(8,8,1,1).astype(np.float32))
     w = Tensor.eye(8).reshape((8,8,1,1))
-    ret = x.conv2d(w, stride=(1,2), padding=(0,0)).numpy()
-    print(ret)
+    ret = x.conv2d(w, stride=(1,2), padding=(0,0)).numpy()  # noqa: F841
 
   def test_lazycache(self):
     x = Tensor.rand(1, 32)
@@ -37,8 +36,7 @@ class TestConv(unittest.TestCase):
     w = Tensor.eye(C).reshape((C,C,1,1))
     b = Tensor(np.arange(C).astype(np.float32))
     ret = Tensor.conv2d(x,w,b).relu().conv2d(w,b)
-
-    print(ret.numpy())
+    ret.numpy()
 
   def test_two_binops_no_rerun_small(self):
     x = Tensor.rand(1,1,32,32)
@@ -84,8 +82,7 @@ class TestConv(unittest.TestCase):
     w = Tensor.rand(16,32,1,1)
     x = x.conv2d(w).elu()
 
-    x = x.numpy()
-    print(x.shape)
+    x.numpy()
 
   def test_elu(self):
     x = Tensor.rand(1,12,16,32)
@@ -122,7 +119,6 @@ class TestConv(unittest.TestCase):
     x = Tensor.rand(1,12,16,32)
     w = Tensor.rand(12,12,3,3)
     x = x.conv2d(w, padding=(1,1))
-    print(x.shape)
     x = x.reshape((1, 12, 32, 16))
     x += 1
     x += 1
